@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A 股十二个因子 2018 年 1 月到 2026 年 10 月 23 日的周收益和月收益：多空、多头超额、空头端，可换基准、股票池和加权方式">
+<meta name="theme-color" content="#f2ede5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="A 股因子">
+<title>A 股因子周度与月度收益</title>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/ui.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}
+
+/* 版式：按时间推进的章节 ＋ 市场、策略、极端、对照、更多。单栏阅读，底部固定六项文字导航。
+   配色沿用「慢慢联系」：燕麦（默认）/ 暮紫，各有浅深两套；只用霞鹜文楷；无动画，实线细边框。
+   图：c1 蓝、c2 赭、c3 紫、c4 绿四个分类色（已用色觉检查脚本验证），蓝＝涨，赭＝跌；读数固定在图上方。 */
+:root {
+  --bg: #f2ede5;
+  --surface: #faf7f2;
+  --surface-2: #ece5da;
+  --text: #3a332b;
+  --muted: #675e52;
+  --border: #e0d6c7;
+  --accent: #7e6447;
+  --accent-text: #faf7f2;
+  --accent-soft: #ebe1d3;
+  --accent-strong: #5e4a34;
+  --focus: #5f7a94;
+  --font-body: 'LXGW WenKai GB Screen', 'LXGW WenKai Screen', 'LXGW WenKai', 'LXGW WenKai TC', 'Kaiti SC', 'STKaiti', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --font-data: 'LXGW WenKai Mono GB Screen', 'LXGW WenKai GB Screen', 'LXGW WenKai Mono TC', 'LXGW WenKai Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --c1: #1f5596; --c2: #ac692e; --c3: #7b3c7d; --c4: #278f5b; --cm: #a89e90;
+  --r: 8px;
+  --nav-h: 52px;
+  color-scheme: light;
+}
+:root[data-palette="dusk"] {
+  --bg: #eeecf1; --surface: #f8f7fa; --surface-2: #e6e3ec; --text: #322f3a; --muted: #625e75;
+  --border: #dcd8e3; --accent: #645e80; --accent-text: #f8f7fa; --accent-soft: #e3e0ec; --accent-strong: #4a4563; --focus: #5c7f8f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1b17; --surface: #27231e; --surface-2: #312c26; --text: #ded6ca; --muted: #b3a898;
+    --border: #3d372f; --accent: #a99174; --accent-text: #1f1913; --accent-soft: #3a3128; --accent-strong: #e3cfb2; --focus: #8fa7bd;
+    --c1: #769ddb; --c2: #c08b4f; --c3: #a25a90; --c4: #1f7e5d; --cm: #80776a;
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"])[data-palette="dusk"] {
+    --bg: #1b1a20; --surface: #24232b; --surface-2: #2e2c36; --text: #dad7e1; --muted: #ada8bc;
+    --border: #3a3845; --accent: #9890b8; --accent-text: #1c1a24; --accent-soft: #34314a; --accent-strong: #d3cdea; --focus: #8fb0bd;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1b17; --surface: #27231e; --surface-2: #312c26; --text: #ded6ca; --muted: #b3a898;
+  --border: #3d372f; --accent: #a99174; --accent-text: #1f1913; --accent-soft: #3a3128; --accent-strong: #e3cfb2; --focus: #8fa7bd;
+  --c1: #769ddb; --c2: #c08b4f; --c3: #a25a90; --c4: #1f7e5d; --cm: #80776a;
+  color-scheme: dark;
+}
+:root[data-theme="dark"][data-palette="dusk"] {
+  --bg: #1b1a20; --surface: #24232b; --surface-2: #2e2c36; --text: #dad7e1; --muted: #ada8bc;
+  --border: #3a3845; --accent: #9890b8; --accent-text: #1c1a24; --accent-soft: #34314a; --accent-strong: #d3cdea; --focus: #8fb0bd;
+}
+:root[data-size="l"] { font-size: 18px; }
+:root[data-size="xl"] { font-size: 20px; }
+
+*, *::before, *::after { box-sizing: border-box; animation: none !important; scroll-behavior: auto !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.75; letter-spacing: 0.01em;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 120ms; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; font-weight: 700; }
+p { margin: 0; }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+.shell {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 calc(var(--nav-h) + 40px + env(safe-area-inset-bottom, 0px));
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px 12px; border-bottom: 1px solid var(--border); }
+.brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
+.toplink { font-size: 0.875rem; color: var(--muted); text-decoration: none; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 1px 12px; }
+.toplink[aria-current="page"] { color: var(--accent-strong); border-color: var(--accent); }
+
+#view { padding-top: 22px; display: flex; flex-direction: column; gap: 30px; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.crumb { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.02em; }
+.head h1 { font-size: 1.75rem; }
+.head .en { color: var(--muted); font-size: 0.9375rem; }
+.lead { font-size: 1.0625rem; line-height: 1.8; color: var(--text); max-width: 36em; }
+.sum { color: var(--muted); font-size: 0.9375rem; max-width: 36em; }
+
+section { display: flex; flex-direction: column; gap: 12px; }
+.toc, [data-jumpsec] { display: flex; flex-direction: column; gap: 30px; }
+section > h2 { font-size: 1.0625rem; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+section > h2 .tag { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+
+/* 正文 */
+.prose { font-size: 1.0625rem; line-height: 1.9; max-width: 36em; display: flex; flex-direction: column; gap: 1.05em; }
+.prose a.x { text-decoration-color: var(--accent); }
+.prose h2.sub { font-size: 1.1875rem; margin-top: 0.7em; }
+.prose strong { font-weight: 700; }
+.dateline { font-family: var(--font-data); font-size: 0.8125rem; line-height: 1.6; color: var(--muted); letter-spacing: 0.02em; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 0.6em; }
+.prose > .dateline:first-child { margin-top: 0; }
+.jumps { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 14px; max-width: 36em; }
+.jumps-k { font-size: 0.875rem; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.jumps-k span { font-family: var(--font-data); font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+.jumps ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; }
+.jumps li + li { border-top: 1px solid var(--border); }
+.jumps button { font: inherit; font-size: 0.875rem; line-height: 1.55; color: var(--accent-strong); background: transparent; border: 0; padding: 7px 0; text-align: left; width: 100%; cursor: pointer; }
+.jumps button:hover { color: var(--text); }
+#jumps[data-k="本页"] button.sub { padding-left: 1em; color: var(--muted); }
+[data-jumpsec] > section > h2, [data-jumps] > .dateline, [data-jumps] > h2.sub { scroll-margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.aside { background: var(--surface-2); border-radius: var(--r); padding: 12px 14px; font-size: 0.9375rem; line-height: 1.8; display: flex; flex-direction: column; gap: 0.5em; }
+.aside-k { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+.md-ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 0.4em; }
+.md-ul li::marker { color: var(--muted); }
+.tnote { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); margin: -0.4em 0 0; }
+.prose.small { font-size: 1rem; line-height: 1.85; gap: 0.9em; }
+
+/* 目录与列表 */
+.part { display: flex; flex-direction: column; }
+.part-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.part-h h2 { font-size: 0.9375rem; font-weight: 700; }
+.part-h span { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); }
+.row { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 2px 10px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.row.nn { grid-template-columns: minmax(0, 1fr); } .row.nn .m, .row.nn .s { grid-column: 1; }
+.row:hover .t { color: var(--accent-strong); }
+.row .no { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); padding-top: 0.2em; }
+.row .t { font-weight: 700; font-size: 1.0625rem; line-height: 1.5; }
+.row .m { grid-column: 2; font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+.row .s { grid-column: 2; font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); }
+.row.compact { grid-template-columns: 3.4em minmax(0, 1fr); padding: 9px 0; }
+.row.compact .t { font-size: 1rem; font-weight: 400; }
+
+.resume { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; text-decoration: none; color: var(--text); }
+.resume .k { font-size: 0.8125rem; color: var(--muted); }
+.resume .t { font-weight: 700; color: var(--accent-strong); }
+
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.way { border: 1px solid var(--border); background: var(--surface); border-radius: var(--r); padding: 10px 12px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+.way b { font-size: 0.9375rem; color: var(--accent-strong); }
+.way span { font-size: 0.8125rem; color: var(--muted); line-height: 1.6; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 1px 10px; font-size: 0.875rem; color: var(--text); text-decoration: none; line-height: 1.8; }
+.chip:hover { border-color: var(--accent); }
+
+/* 书目卡、人物卡 */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 0.9375rem; line-height: 1.65; }
+.card dt { color: var(--muted); font-size: 0.8125rem; padding-top: 0.15em; }
+.card dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.card .orig { font-style: normal; }
+
+.life { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.life li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 0 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.7; }
+.life .y { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.875rem; padding-top: 0.1em; }
+
+.path { list-style: none; margin: 0 0 0 0.35em; padding: 0; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; }
+.path li { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.path li::before { content: ""; position: absolute; left: -4px; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.path .yr { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); }
+.path .nm { font-weight: 700; }
+.path .tx { font-size: 0.9375rem; line-height: 1.75; }
+
+.talks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.talks li { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.75; }
+.talks li a { font-weight: 700; }
+
+/* 年表 */
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 0.875rem; color: var(--text); background: transparent; border: 0; padding: 4px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 0.875rem; color: var(--muted); }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 3.2em 2.4em minmax(0, 1fr); gap: 0 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.7; }
+.tl li.first { border-top: 1px solid var(--border); }
+.tl .y { font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--text); font-size: 0.875rem; padding-top: 0.1em; }
+.tl .k { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; text-align: center; align-self: start; margin-top: 0.3em; line-height: 1.6; }
+.tl li.b .k { color: var(--accent-strong); border-color: var(--accent); }
+.tl li.cont { border-top: 0; }
+.decade { font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted); padding: 18px 0 4px; letter-spacing: 0.04em; }
+
+/* 设置 */
+.prefs { display: flex; flex-direction: column; gap: 14px; }
+.pref { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 12px; font-size: 0.9375rem; }
+.btn { font: inherit; font-size: 0.875rem; padding: 4px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--accent-strong); cursor: pointer; }
+.status { font-size: 0.8125rem; color: var(--muted); min-height: 1.6em; }
+
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--border); padding-top: 14px; }
+.pager a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--text); font-size: 0.9375rem; line-height: 1.5; }
+.pager a .k { font-size: 0.8125rem; color: var(--muted); }
+.pager a.next { text-align: right; grid-column: 2; }
+.note { font-size: 0.8125rem; color: var(--muted); line-height: 1.7; max-width: 40em; }
+
+/* 底部导航 */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(4px, env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+.nav ul { list-style: none; margin: 0 auto; padding: 0; max-width: 46rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.nav a { display: block; text-align: center; height: var(--nav-h); line-height: var(--nav-h); color: var(--muted); text-decoration: none; font-size: 0.9375rem; }
+.nav a[aria-current="page"] { color: var(--accent-strong); font-weight: 700; box-shadow: inset 0 2px 0 var(--accent); background: var(--accent-soft); }
+
+
+/* 数字、出处、补充框、表 */
+.n { white-space: nowrap; }
+.prose { overflow-wrap: anywhere; }
+.sub3 { font-size: 1.0625rem; margin-top: 0.3em; }
+.nb { white-space: nowrap; }
+.ct { font: inherit; font-family: var(--font-data); font-size: 0.75rem; line-height: 1; color: var(--accent-strong); background: var(--accent-soft); border: 0; border-radius: 4px; padding: 3px 5px; margin: 0 1px; cursor: pointer; position: relative; }
+.ct::after { content: ""; position: absolute; inset: -14px -6px; }
+.ct[aria-expanded="true"] { background: var(--accent); color: var(--accent-text); }
+sup { line-height: 0; vertical-align: 0.35em; }
+.ctn { font-size: 0.875rem; line-height: 1.7; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; margin-top: -0.4em; }
+.srcs ol { margin: 0; padding-left: 1.8em; display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
+.srcs li { overflow-wrap: anywhere; }
+.tw { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.tb { border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; font-variant-numeric: tabular-nums; min-width: 100%; }
+.tb th, .tb td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; min-width: 3.6em; }
+.tb thead th { color: var(--muted); font-weight: 400; font-size: 0.8125rem; }
+.tb td a.x, .tb th a.x { display: inline-block; padding: 12px 0; margin: -12px 0; }
+.tb tbody th { font-weight: 400; min-width: 4em; } .tb tbody th.nw { white-space: nowrap; }
+/* 图 */
+.fig { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; line-height: 1.6; }
+.ft { font-weight: 700; font-size: 0.9375rem; line-height: 1.5; }
+.fs, .fn { font-size: 0.8125rem; color: var(--muted); line-height: 1.65; }
+.rd { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.8125rem; min-height: 1.6em; color: var(--text); }
+.rdd { color: var(--muted); } .rdi { white-space: nowrap; } .rdi b { font-weight: 400; }
+i.k { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -0.5px; background: var(--cm); }
+i.k1 { background: var(--c1); } i.k2 { background: var(--c2); } i.k3 { background: var(--c3); } i.k4 { background: var(--c4); }
+.plot { min-width: 0; } .plot svg { display: block; touch-action: pan-y; max-width: 100%; }
+.plot text { font-family: var(--font-body); font-size: 12px; fill: var(--text); } .plot .ax, .plot .stt { fill: var(--muted); }
+.gr, .tk, .stl { stroke: var(--border); stroke-width: 1; } .gr.z { stroke: var(--cm); } .stl { stroke: var(--border); }
+.evl { stroke: var(--cm); stroke-width: 1; } .mkc { fill: var(--surface); stroke: var(--cm); } .plot .mkt { font-size: 12px; }
+.ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .ln.cm { stroke: var(--cm); stroke-width: 1.5; }
+.ln.c1 { stroke: var(--c1); } .ln.c2 { stroke: var(--c2); } .ln.c3 { stroke: var(--c3); } .ln.c4 { stroke: var(--c4); }
+.br.c1, .d1 { fill: var(--c1); } .br.c2, .d2 { fill: var(--c2); } .br.c3, .d3 { fill: var(--c3); } .br.c4, .d4 { fill: var(--c4); } .br.cm, .dm { fill: var(--cm); }
+.ld { stroke: var(--cm); stroke-width: 1; fill: none; } .cur line { stroke: var(--muted); stroke-width: 1; } .cur circle { stroke: var(--surface); stroke-width: 2; }
+.hit, .bg { fill: transparent; } g.on .bg { fill: var(--surface-2); }
+.pt { fill: var(--c1); fill-opacity: 0.75; stroke: var(--surface); stroke-width: 1.5; } .pt.on { fill: var(--c2); fill-opacity: 1; } .ft1 { stroke: var(--cm); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.mk { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; line-height: 1.6; }
+.mkn { display: inline-block; min-width: 1.5em; text-align: center; border: 1px solid var(--border); border-radius: 9px; font-size: 0.75rem; margin-right: 4px; color: var(--text); }
+.dt summary { font-size: 0.8125rem; color: var(--accent-strong); cursor: pointer; padding: 11px 0; } .dt .tw { max-height: 320px; overflow: auto; }
+.ht { border-collapse: separate; border-spacing: 2px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.ht th { font-weight: 400; color: var(--muted); font-size: 0.75rem; padding: 2px 4px; text-align: center; white-space: nowrap; }
+.ht tbody th { position: sticky; left: 0; background: var(--surface); color: var(--text); text-align: left; font-size: 0.8125rem; padding-right: 8px; }
+.ht td { min-width: 38px; text-align: right; padding: 3px 5px; border-radius: 3px; white-space: nowrap; } .ht .na { color: var(--muted); text-align: center; }
+.lg { font-size: 0.8125rem; color: var(--muted); } .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.stl-list { list-style: none; margin: 0; padding: 0; } .stl-list li { display: grid; grid-template-columns: 2.4em minmax(0,1fr); gap: 0 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.6; }
+.stl-list .mono { color: var(--muted); font-size: 0.8125rem; }
+.bk { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; } .bk .t { font-weight: 700; line-height: 1.5; } .bk .s { font-size: 0.8125rem; color: var(--muted); } .bk .m { font-size: 0.9375rem; line-height: 1.75; }
+.sel { font: inherit; font-size: 0.9375rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; min-height: 44px; max-width: 100%; }
+.ctl { display: flex; flex-direction: column; gap: 10px; } .ctl label { display: grid; grid-template-columns: 3.2em minmax(0,1fr); gap: 8px; align-items: center; font-size: 0.875rem; color: var(--muted); }
+.inp { font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-height: 44px; width: 100%; }
+.tl li { grid-template-columns: 3.4em 2.6em minmax(0, 1fr); }
+
+/* 触屏上的点按高度 */
+@media (pointer: coarse) {
+  .brand, .toplink, .chip { display: inline-flex; align-items: center; min-height: 44px; }
+  .seg button, .btn, .jumps button { min-height: 44px; }
+  .pager a { min-height: 44px; }
+}
+
+@media (max-width: 420px) {
+  .head h1 { font-size: 1.5rem; }
+  .nav a { font-size: 0.875rem; }
+}
+
+/* 数据工具自己的版式：比图鉴宽，控件固定在标题下面。颜色、字体、表格、图沿用图鉴。 */
+body { line-height: 1.6; }
+.shell { max-width: 72rem; }
+.nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.brand, .toplink { display: inline-flex; align-items: center; min-height: 44px; }
+.top { padding-block: 6px; }
+#view { padding-top: 14px; gap: 16px; }
+.head h1 { font-size: 1.375rem; }
+.ctls { display: flex; flex-direction: column; gap: 10px; }
+.cr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cr.c3 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+.f { display: flex; flex-direction: column; gap: 3px; font-size: 0.8125rem; color: var(--muted); min-width: 0; }
+.f .sel { width: 100%; padding: 6px 8px; } .sel:disabled { color: var(--muted); background: var(--surface-2); }
+.f .seg { display: grid; grid-template-columns: 1fr 1fr; } .f .seg button { min-height: 44px; font-size: 0.9375rem; }
+.step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; } .step .btn { white-space: nowrap; }
+.btn { min-height: 44px; } .btn:disabled { color: var(--muted); background: var(--surface-2); cursor: default; }
+.more { text-align: left; width: 100%; line-height: 1.5; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.more b { font-weight: 400; white-space: nowrap; color: var(--accent-strong); }
+#adv { display: none; } #adv.on { display: grid; }
+.exp { font-size: 0.875rem; color: var(--muted); min-height: 3.2em; max-width: 60em; }
+.ht th a { color: var(--accent-strong); display: flex; align-items: center; min-height: 44px; text-decoration-color: var(--border); }
+.ht { min-width: 100%; } .ht td { min-width: 41px; padding: 3px 4px; } .ht td.sum, .ht th.sum { position: sticky; right: 0; background: var(--surface); box-shadow: -1px 0 0 var(--border), 4px 0 0 var(--surface); font-weight: 700; color: var(--text); }
+.ht tbody th { z-index: 1; min-width: 5.2em; padding-block: 0; padding-left: 0; } .ht tr.sep th { position: static; text-align: left; padding-top: 12px; color: var(--muted); } .ht tr.b th span { display: flex; align-items: center; min-height: 34px; }
+.duo { display: flex; flex-direction: column; gap: 16px; min-width: 0; } .duo > * { min-width: 0; }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+.kv div { display: flex; flex-direction: column; } .kv dt { font-size: 0.8125rem; color: var(--muted); } .kv dd { margin: 0; font-family: var(--font-data); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.det { width: 100%; border-collapse: collapse; font-size: 0.9375rem; } .det th { text-align: left; font-weight: 400; padding: 6px 8px 6px 0; } .det td { text-align: right; font-family: var(--font-data); white-space: nowrap; padding: 6px 0; }
+.det tr + tr > * { border-top: 1px solid var(--border); } .det .g th { color: var(--muted); font-size: 0.8125rem; padding-top: 14px; } .det .t > * { font-weight: 700; } .det th small { color: var(--muted); font-size: 0.8125rem; }
+.pos { background: var(--c1); } .neg { background: var(--c2); }
+.selb { fill: var(--accent-soft); } 
+.st thead th { padding: 0; } .st thead button { font: inherit; font-size: 0.8125rem; color: var(--accent-strong); background: transparent; border: 0; cursor: pointer; min-height: 44px; padding: 0 0 0 10px; white-space: nowrap; width: 100%; text-align: right; }
+.st thead button[aria-pressed="true"] { color: var(--text); font-weight: 700; } .st i { font-style: normal; display: inline-block; width: 1.1em; text-align: right; }
+.st td { text-align: right; font-family: var(--font-data); white-space: nowrap; padding: 0 1.1em 0 10px; vertical-align: middle; } .st tbody th { position: sticky; left: 0; background: var(--surface); white-space: nowrap; padding-block: 0; } .st tbody th a { color: var(--accent-strong); display: flex; align-items: center; min-height: 44px; text-decoration-color: var(--border); }
+.st thead th:first-child { position: sticky; left: 0; background: var(--surface); text-align: left; vertical-align: middle; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .acts .status { flex: 1 1 12em; }
+.cp { width: 100%; min-height: 9em; font-family: var(--font-data); font-size: 0.8125rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.doc { max-width: 42em; display: flex; flex-direction: column; gap: 14px; font-size: 1rem; line-height: 1.75; } .doc h2 { font-size: 1.125rem; margin-top: 12px; } .doc .tb { font-size: 0.875rem; } .doc .num { text-align: right; font-family: var(--font-data); white-space: nowrap; }
+.tb .num { text-align: right; } .per .tw { max-height: 340px; }
+.pref { grid-template-columns: 4em minmax(0, 1fr); } .pref .seg { justify-self: start; } .pref .seg button { min-height: 44px; }
+@media (min-width: 900px) {
+  .ctls.main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3.4fr); gap: 12px; } .more { display: none; } #adv, #adv.on { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; }
+  .cr.time { max-width: 34rem; } .cr.c3 { max-width: none; } .cr.pick { grid-template-columns: 1.2fr 1.6fr 0.8fr 0.8fr; max-width: 52rem; } .cr.pick.c3 { grid-template-columns: 1.6fr 0.8fr 0.8fr; max-width: 40rem; }
+  .duo.two { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; } .exp { min-height: 1.6em; }
+  .kv.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.note { max-width: 60em; }
+.dt summary { min-height: 44px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#/">A 股因子周度与月度收益</a>
+    <a class="toplink" id="toplink-settings" href="#/settings">设置</a>
+  </header>
+  <main id="view" aria-live="off"><p class="note">正在读取数据，约 1 MB。</p></main>
+</div>
+<nav class="nav" aria-label="主导航">
+  <ul>
+    <li><a href="#/" data-nav="table">总表</a></li>
+    <li><a href="#/factor" data-nav="factor">单因子</a></li>
+    <li><a href="#/stats" data-nav="stats">统计</a></li>
+    <li><a href="#/about" data-nav="about">口径与基准</a></li>
+  </ul>
+</nav>
+
+<script>
+const DATA = { figs: {}, stages: [], grid: [] };
+
+/* ---------- 图：折线、分组柱、横条、热力表、散点。宽度按容器实算，字不小于 12px；没有动画；读数在图上方固定位置。 ---------- */
+const E0 = Date.UTC(2018, 0, 1), DAY = 864e5;
+const dOf = n => new Date(E0 + n * DAY);
+const p2 = n => String(n).padStart(2, '0');
+const dStr = n => { const d = dOf(n); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const M = '\u2212';
+function fmt(v, dec, unit, plus) {
+  if (v === null || v === undefined) return '—';
+  const a = Math.abs(v); let d = dec; if (d === undefined || d === null) d = a >= 1000 ? 0 : a >= 100 ? 0 : a >= 10 ? 1 : 2;
+  const s = a.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (v < 0 && +s.replace(/,/g, '') !== 0 ? M : plus && v > 0 ? '+' : '') + s + (unit || '');
+}
+function ticks(lo, hi, n) {
+  const span = hi - lo || 1, raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  const st = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toFixed(10));
+  return out;
+}
+function logTicks(lo, hi) {
+  const out = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const m of [1, 2, 5]) { const v = m * Math.pow(10, e); if (v >= lo * 0.999 && v <= hi * 1.001) out.push(v); }
+  return out.length > 7 ? out.filter(v => /^1/.test(String(v / Math.pow(10, Math.floor(Math.log10(v) + 1e-9))))) : out;
+}
+const tw = s => [...String(s)].reduce((a, c) => a + (c.charCodeAt(0) > 0x2e7f || '÷×→“”'.includes(c) ? 12.4 : c >= 'A' && c <= 'Z' ? 8.4 : 6.8), 0);
+const cIdx = f => { let i = 0; return f.s.map(s => s.s === 'mute' ? 'm' : ++i); };
+const isTime = f => f.t === 'line';
+function xsOf(f) { if (f.x.d) return f.x.d; const a = DATA.grid.slice(f.x.g[0], f.x.g[1]); if (f.x.a !== undefined) a[0] = f.x.a; if (f.x.e !== undefined) a[a.length - 1] = f.x.e; return a; }
+
+function drawFig(el) {
+  const f = DATA.figs[el.dataset.fig]; if (!f) return;
+  const W = Math.max(230, Math.floor(el.clientWidth - 2 - 24)), first = !el.dataset.ready;
+  if (first) {
+    const ci = cIdx({ s: f.s || [] });
+    el.innerHTML = `<figcaption><p class="ft">${f.title}</p>${f.sub ? `<p class="fs">${f.sub}</p>` : ''}</figcaption>`
+      + (f.t === 'heat' ? '' : `<div class="rd" aria-live="off"></div>`) + `<div class="plot"></div>`
+      + (f.mk && f.mk.length ? `<ol class="mk">${f.mk.map((m, i) => `<li><span class="mkn">${i + 1}</span><span class="mono">${dStr(m[0])}</span> ${m[1]}</li>`).join('')}</ol>` : '')
+      + (f.note ? `<p class="fn">${f.note}</p>` : '')
+      + (f.t === 'heat' ? '' : `<details class="dt"><summary>看数据表</summary><div class="tw"></div></details>`);
+    el.dataset.ready = '1';
+    const de = el.querySelector('details'); if (de) de.addEventListener('toggle', () => { if (de.open && !de.dataset.d) { de.dataset.d = '1'; de.querySelector('.tw').innerHTML = tableOf(f); } });
+  }
+  const plot = el.querySelector('.plot');
+  if (f.t === 'line') lineFig(el, plot, f, W); else if (f.t === 'cols') colsFig(el, plot, f, W); else if (f.t === 'hbars') hbarsFig(el, plot, f, W); else if (f.t === 'scatter') scatFig(el, plot, f, W); else heatFig(el, plot, f, W);
+}
+function readout(el, f, label, vals, plus) {
+  const ci = cIdx(f);
+  el.querySelector('.rd').innerHTML = `<span class="rdd mono">${label}</span>` + f.s.map((s, i) => `<span class="rdi"><i class="k k${ci[i]}"></i>${esc(s.n)} <b class="mono">${fmt(vals[i], f.dec, f.unit, plus)}</b></span>`).join('');
+}
+function lineFig(el, plot, f, W) {
+  const xs = xsOf(f), H = (f.h || 230) + (f.mk && f.mk.length ? 16 : 0), ci = cIdx(f), names = f.s.map(s => tw(s.n) > 86 ? s.n.replace(/（[^）]*）$/, '') : s.n), multi = f.s.length > 1;
+  const rm = multi ? Math.min(100, Math.max(...names.map(tw)) + 11) : 10, L = 40, T0 = f.st ? 20 : 8, B = H - 22, R = W - rm;
+  let lo = Infinity, hi = -Infinity; f.s.forEach(s => s.v.forEach(v => { if (v !== null) { if (v < lo) lo = v; if (v > hi) hi = v; } }));
+  if (f.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } if (f.ymin !== undefined) lo = f.ymin; if (f.ymax !== undefined) hi = f.ymax;
+  const lg = f.log && lo > 0; if (!lg) { const pad = (hi - lo) * 0.04; if (f.ymin === undefined) lo -= pad; if (f.ymax === undefined) hi += pad; } else { lo *= 0.97; hi *= 1.03; }
+  const x0 = xs[0], x1 = xs[xs.length - 1], X = d => L + (d - x0) / (x1 - x0) * (R - L), g = lg ? Math.log : (v => v), mkX = (f.mk || []).map((m, i) => [X(m[0]), i]).sort((a, b) => a[0] - b[0]), mkU = []; let ub0 = -99; mkX.forEach(([xx], k) => { mkU[k] = xx - ub0 < 15 ? 15 : 0; if (!mkU[k]) ub0 = xx; });
+  const P0 = B - (mkX.length ? (mkU.some(Boolean) ? 34 : 19) : 0), Y = v => P0 - (g(v) - g(lo)) / (g(hi) - g(lo)) * (P0 - T0);
+  const cl = v => Math.min(hi, Math.max(lo, v));
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(f.title.replace(/<[^>]+>/g, ''))}。左右方向键移动读数位置">`;
+  if (f.st) {
+    let lastX = -99;
+    DATA.stages.forEach((q, i) => { const a = Math.max(x0, (Date.parse(q.a) - E0) / DAY), b = Math.min(x1, (Date.parse(q.b) - E0) / DAY); if (b <= a) return; const xa = X(a), xb = X(b); if (a > x0) s += `<line class="stl" x1="${xa}" x2="${xa}" y1="${T0 - 6}" y2="${B}"/>`; const m = (xa + xb) / 2; if (xb - xa > tw(q.id) + 1 && m - lastX > 15) { s += `<text class="stt" x="${m}" y="11" text-anchor="middle">${q.id}</text>`; lastX = m; } });
+  }
+  (lg ? logTicks(lo, hi) : ticks(lo, hi, 4)).forEach(v => { const y = Y(v); s += `<line class="gr${v === 0 ? ' z' : ''}" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 5}" y="${y + 4}" text-anchor="end">${Math.abs(v) >= 1e4 ? fmt(v / 1e4, Number.isInteger(v / 1e4) ? 0 : 1) + ' 万' : fmt(v, Math.abs(v) >= 10 || v === 0 || Number.isInteger(v) ? 0 : Math.abs(v) < 0.1 ? 2 : 1)}</text>`; });
+  const y0 = dOf(x0), y1 = dOf(x1), days = x1 - x0;
+  if (days > 700) { const st = Math.ceil(48 / ((R - L) / (days / 365.25))); for (let y = y0.getUTCFullYear() + (y0.getUTCMonth() > 0 ? 1 : 0), k = 0; y <= y1.getUTCFullYear(); y++) { const xx = X((Date.UTC(y, 0, 1) - E0) / DAY); if (xx < L - 1 || xx > R - 14) continue; s += `<line class="tk" x1="${xx}" x2="${xx}" y1="${B}" y2="${B + 4}"/>`; if (k++ % st === 0) s += `<text class="ax" x="${xx}" y="${B + 17}" text-anchor="${xx < L + 12 ? 'start' : 'middle'}">${y}</text>`; } }
+  else { const mo = []; for (let y = y0.getUTCFullYear(), m = y0.getUTCMonth(); ; m++) { if (m > 11) { m = 0; y++; } const d = (Date.UTC(y, m, 1) - E0) / DAY; if (d > x1) break; if (d >= x0) mo.push([d, y, m]); } 
+    if (mo.length >= 3) { const st = Math.ceil(mo.length * 58 / (R - L)); mo.forEach(([d, y, m], i) => { const xx = X(d); s += `<line class="tk" x1="${xx}" x2="${xx}" y1="${B}" y2="${B + 4}"/>`; if (i % st === 0 && xx < R - 12) s += `<text class="ax" x="${xx}" y="${B + 17}" text-anchor="${xx < L + 14 ? 'start' : 'middle'}">${String(y).slice(2)}-${p2(m + 1)}</text>`; }); }
+    else { const n = Math.min(xs.length, Math.floor((R - L) / 52)); for (let i = 0; i < n; i++) { const d = xs[Math.round(i * (xs.length - 1) / Math.max(1, n - 1))]; s += `<line class="tk" x1="${X(d)}" x2="${X(d)}" y1="${B}" y2="${B + 4}"/><text class="ax" x="${X(d)}" y="${B + 17}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${dStr(d).slice(5)}</text>`; } } }
+  (f.mk || []).forEach((m, i) => { const xx = X(m[0]); s += `<line class="evl" x1="${xx}" x2="${xx}" y1="${T0}" y2="${B}"/>`; });
+  const order = f.s.map((_, i) => i).sort((a, b) => (f.s[b].s === 'mute') - (f.s[a].s === 'mute'));
+  order.forEach(i => { let d = '', pen = false; f.s[i].v.forEach((v, j) => { if (v === null) { if (!f.x.d) pen = false; return; } d += (pen ? 'L' : 'M') + X(xs[j]).toFixed(1) + ' ' + Y(cl(v)).toFixed(1); pen = true; }); s += `<path class="ln c${ci[i]}" d="${d}"/>`; });
+  mkX.forEach(([xx, i], k) => { const up = mkU[k]; s += `<circle class="mkc" cx="${xx}" cy="${B - 9 - up}" r="7.5"/><text class="mkt" x="${xx}" y="${B - 5 - up}" text-anchor="middle">${i + 1}</text>`; });
+  if (multi) {
+    const e = f.s.map((q, i) => { let j = q.v.length - 1; while (j > 0 && q.v[j] === null) j--; return { i, x: X(xs[j]), y: Y(cl(q.v[j])) }; }).sort((a, b) => a.y - b.y), pos = e.map(o => o.y);
+    for (let k = 1; k < pos.length; k++) if (pos[k] - pos[k - 1] < 14) pos[k] = pos[k - 1] + 14;
+    const over = pos[pos.length - 1] - (P0 + 4); if (over > 0) { pos[pos.length - 1] -= over; for (let k = pos.length - 2; k >= 0; k--) if (pos[k + 1] - pos[k] < 14) pos[k] = pos[k + 1] - 14; }
+    e.forEach((o, k) => { if (Math.abs(pos[k] - o.y) > 3 || R - o.x > 6) s += `<path class="ld" d="M${o.x + 1} ${o.y}L${R + 6} ${pos[k]}"/>`; s += `<text class="el" x="${R + 8}" y="${pos[k] + 4}">${esc(names[o.i])}</text>`; });
+  }
+  s += `<g class="cur" visibility="hidden"><line y1="${T0}" y2="${B}"/>${f.s.map((_, i) => `<circle class="d${ci[i]}" r="4"/>`).join('')}</g><rect class="hit" x="${L}" y="0" width="${R - L}" height="${H}"/></svg>`;
+  plot.innerHTML = s;
+  const svg = plot.firstChild, cur = svg.querySelector('.cur'), cs = [...cur.querySelectorAll('circle')], ln = cur.querySelector('line'); let at = xs.length - 1;
+  const lastv = (q, j) => { while (j > 0 && q[j] === null) j--; return q[j]; };
+  const show = (j, on) => { at = Math.max(0, Math.min(xs.length - 1, j)); readout(el, f, dStr(xs[at]), f.s.map(q => on ? q.v[at] : lastv(q.v, at))); cur.setAttribute('visibility', on ? 'visible' : 'hidden'); const xx = X(xs[at]); ln.setAttribute('x1', xx); ln.setAttribute('x2', xx); f.s.forEach((q, i) => { const v = q.v[at]; cs[i].setAttribute('visibility', on && v !== null ? 'visible' : 'hidden'); if (v !== null) { cs[i].setAttribute('cx', xx); cs[i].setAttribute('cy', Y(cl(v))); } }); };
+  show(at, false);
+  const mv = e => { const r = svg.getBoundingClientRect(), d = x0 + ((e.clientX - r.left) - L) / (R - L) * (x1 - x0); let a = 0, b = xs.length - 1; while (a < b) { const m = (a + b) >> 1; if (xs[m] < d) a = m + 1; else b = m; } if (a > 0 && d - xs[a - 1] < xs[a] - d) a--; show(a, true); };
+  svg.addEventListener('pointerdown', mv); svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) mv(e); });
+  svg.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1, PageUp: -8, PageDown: 8 }[e.key]; if (k) { e.preventDefault(); show(at + k, true); } });
+}
+function barScale(f) { let lo = 0, hi = 0; f.s.forEach(s => s.v.forEach(v => { if (v !== null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } })); return [lo, hi]; }
+function rbar(x, y, w, h, side) { const r = Math.min(3, w / 2, h / 2); if (w <= 0 || h <= 0) return '';
+  if (side === 'up') return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
+  if (side === 'down') return `M${x} ${y}V${y + h - r}Q${x} ${y + h} ${x + r} ${y + h}H${x + w - r}Q${x + w} ${y + h} ${x + w} ${y + h - r}V${y}Z`;
+  if (side === 'right') return `M${x} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x}Z`;
+  return `M${x + w} ${y}H${x + r}Q${x} ${y} ${x} ${y + r}V${y + h - r}Q${x} ${y + h} ${x + r} ${y + h}H${x + w}Z`; }
+function pick(el, f, svg, n, sel) { let at = n - 1; const show = (j, on) => { at = Math.max(0, Math.min(n - 1, j)); readout(el, f, f.c[at], f.s.map(q => q.v[at]), !f.np); svg.querySelectorAll('[data-j]').forEach(q => q.classList.toggle('on', on && +q.dataset.j === at)); };
+  show(at, false); svg.addEventListener('pointerdown', e => { const j = sel(e); if (j !== null) show(j, true); }); svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const j = sel(e); if (j !== null) show(j, true); } });
+  svg.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); show(at + k, true); } }); }
+function colsFig(el, plot, f, W) {
+  const H = f.h || 220, L = 38, R = W - 4, T0 = 16, B = H - 22, n = f.c.length, k = f.s.length, ci = cIdx(f), bw = (R - L) / n, w = Math.min(22, (bw * 0.78 - 2 * (k - 1)) / k);
+  let [lo, hi] = barScale(f); const pad = (hi - lo) * 0.07; if (lo < 0) lo -= pad; if (hi > 0) hi += pad; const Y = v => B - (v - lo) / (hi - lo) * (B - T0), z = Y(0);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(f.title.replace(/<[^>]+>/g, ''))}">`;
+  ticks(lo, hi, 4).forEach(v => { s += `<line class="gr${v === 0 ? ' z' : ''}" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, Math.abs(v) < 1 && v !== 0 ? 1 : 0)}</text>`; });
+  const lw = Math.max(...f.c.map(tw)), st = Math.max(1, Math.ceil((lw + 6) / bw));
+  f.c.forEach((c, j) => { const cx = L + bw * (j + 0.5), x0 = cx - (k * w + 2 * (k - 1)) / 2; s += `<g data-j="${j}"><rect class="bg" x="${L + bw * j}" y="${T0 - 8}" width="${bw}" height="${B - T0 + 8}"/>`;
+    f.s.forEach((q, i) => { const v = q.v[j]; if (v === null) return; const y = Y(v); s += `<path class="br c${ci[i]}" d="${v >= 0 ? rbar(x0 + i * (w + 2), y, w, Math.max(1, z - y), 'up') : rbar(x0 + i * (w + 2), z, w, Math.max(1, y - z), 'down')}"/>`; if (k === 1 && bw >= tw(fmt(v, f.dec > 0 && Math.abs(v) >= 10 ? 0 : f.dec)) + 2) s += `<text class="vl" x="${cx}" y="${v >= 0 ? y - 4 : y + 13}" text-anchor="middle">${fmt(v, f.dec > 0 && Math.abs(v) >= 10 ? 0 : f.dec)}</text>`; });
+    s += '</g>'; if (j % st === 0) s += `<text class="ax" x="${cx}" y="${H - 5}" text-anchor="middle">${esc(c)}</text>`; });
+  plot.innerHTML = s + '</svg>'; const svg = plot.firstChild;
+  pick(el, f, svg, n, e => { const r = svg.getBoundingClientRect(), j = Math.floor((e.clientX - r.left - L) / bw); return j >= 0 && j < n ? j : null; });
+}
+function hbarsFig(el, plot, f, W) {
+  const n = f.c.length, k = f.s.length, ci = cIdx(f), bh = k === 1 ? 14 : 9, gap = 12, rh = k * bh + 2 * (k - 1) + gap, T0 = 4, H = T0 + n * rh + 4;
+  const L = Math.min(W * 0.42, Math.max(...f.c.map(tw)) + 8), [lo0, hi0] = barScale(f), vw = Math.max(...f.s.flatMap(s => s.v).map(v => tw(fmt(v, f.dec, '', !f.np)))) + 8;
+  const a = L + (lo0 < 0 ? vw : 2), b = W - (hi0 > 0 ? vw : 4), X = v => a + (v - lo0) / ((hi0 - lo0) || 1) * (b - a), z = X(0);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(f.title.replace(/<[^>]+>/g, ''))}">`;
+  f.c.forEach((c, j) => { const y0 = T0 + j * rh + gap / 2; s += `<g data-j="${j}"><rect class="bg" x="0" y="${y0 - gap / 2}" width="${W}" height="${rh}"/><text class="cl" x="0" y="${y0 + (rh - gap) / 2 + 4.5}">${esc(c)}</text>`;
+    f.s.forEach((q, i) => { const v = q.v[j]; if (v === null) { s += `<text class="vl" x="${z + 4}" y="${y0 + i * (bh + 2) + bh / 2 + 4}">无数据</text>`; return; } const y = y0 + i * (bh + 2), x = X(v); s += `<path class="br c${ci[i]}" d="${v >= 0 ? rbar(z, y, Math.max(1, x - z), bh, 'right') : rbar(x, y, Math.max(1, z - x), bh, 'left')}"/><text class="vl" x="${v >= 0 ? x + 4 : x - 4}" y="${y + bh / 2 + 4}" text-anchor="${v >= 0 ? 'start' : 'end'}">${fmt(v, f.dec, '', !f.np)}</text>`; }); s += '</g>'; });
+  plot.innerHTML = s + `<line class="gr z" x1="${z}" x2="${z}" y1="0" y2="${H}"/></svg>`; const svg = plot.firstChild;
+  pick(el, f, svg, n, e => { const r = svg.getBoundingClientRect(), j = Math.floor((e.clientY - r.top - T0) / rh); return j >= 0 && j < n ? j : null; });
+}
+function scatFig(el, plot, f, W) {
+  const H = 280, L = 40, R = W - 12, T0 = 18, B = H - 36, xs = f.p.map(p => p[0]), ys = f.p.map(p => p[1]); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys, 0), y1 = Math.max(...ys, 0); const px = (x1 - x0) * 0.06, py = (y1 - y0) * 0.07; x0 -= px; x1 += px; y0 -= py; y1 += py;
+  const X = v => L + (v - x0) / (x1 - x0) * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T0);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${esc(f.title)}">`;
+  ticks(y0, y1, 4).forEach(v => { s += `<line class="gr${v === 0 ? ' z' : ''}" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`; });
+  ticks(x0, x1, 4).forEach(v => { s += `<line class="tk" x1="${X(v)}" x2="${X(v)}" y1="${B}" y2="${B + 4}"/><text class="ax" x="${X(v)}" y="${B + 17}" text-anchor="middle">${fmt(v, f.xd)}</text>`; });
+  s += `<text class="ax" x="${R}" y="${H - 4}" text-anchor="end">${esc(f.xl)}</text><text class="ax" x="${L}" y="11">${esc(f.yl)}</text>`;
+  if (f.fit) s += `<line class="ft1" x1="${X(x0)}" x2="${X(x1)}" y1="${Y(f.fit[0] * x0 + f.fit[1])}" y2="${Y(f.fit[0] * x1 + f.fit[1])}"/>`;
+  f.p.forEach((p, i) => { s += `<circle class="pt" data-j="${i}" cx="${X(p[0])}" cy="${Y(p[1])}" r="5"/>`; });
+  plot.innerHTML = s + '</svg>'; const svg = plot.firstChild, rd = el.querySelector('.rd');
+  const show = (i, on) => { const p = f.p[i]; rd.innerHTML = `<span class="rdd mono">${p[2]}</span><span class="rdi">${esc(f.xl)} <b class="mono">${fmt(p[0], f.xd)}</b></span><span class="rdi">${esc(f.yl)} <b class="mono">${fmt(p[1], f.yd, '', true)}</b></span>`; svg.querySelectorAll('.pt').forEach(c => c.classList.toggle('on', on && +c.dataset.j === i)); };
+  let at = f.p.length - 1; show(at, false); const near = e => { const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let b = 0, bd = 1e9; f.p.forEach((p, i) => { const d = (X(p[0]) - mx) ** 2 + (Y(p[1]) - my) ** 2; if (d < bd) { bd = d; b = i; } }); at = b; show(b, true); };
+  svg.addEventListener('pointerdown', near); svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') near(e); }); svg.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); at = (at + k + f.p.length) % f.p.length; show(at, true); } });
+}
+function cell(v, cap, dec, unit) { if (v === null || v === undefined) return '<td class="na">·</td>'; const a = Math.min(1, Math.abs(v) / cap); return `<td style="background:color-mix(in srgb, var(--${v >= 0 ? 'c1' : 'c2'}) ${Math.round(a * 42)}%, var(--surface))">${fmt(v, dec, '', false)}</td>`; }
+function heatFig(el, plot, f) {
+  const cap = f.cap || 40; plot.innerHTML = `<p class="lg"><i class="sw" style="background:color-mix(in srgb, var(--c1) 42%, var(--surface))"></i>上涨 <i class="sw" style="background:color-mix(in srgb, var(--c2) 42%, var(--surface))"></i>下跌，颜色到 ±${cap}${f.unit} 为止。表可以左右拖动。</p><div class="tw" tabindex="0"><table class="ht"><thead><tr><th></th>${f.c.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${f.r.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(v => cell(v, cap, f.dec, f.unit)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function tableOf(f) {
+  if (f.t === 'scatter') return `<table class="tb"><thead><tr><th>时间</th><th>${esc(f.xl)}</th><th>${esc(f.yl)}</th></tr></thead><tbody>${f.p.map(p => `<tr><th scope="row">${p[2]}</th><td>${fmt(p[0], f.xd)}</td><td>${fmt(p[1], f.yd, '', true)}</td></tr>`).join('')}</tbody></table>`;
+  let rows; if (f.t === 'line') { const xs = xsOf(f), n = xs.length, st = Math.max(1, Math.ceil(n / 40)), id = []; for (let i = n - 1; i >= 0; i -= st) id.unshift(i); rows = id.map(i => [dStr(xs[i]), ...f.s.map(s => s.v[i])]); } else rows = f.c.map((c, j) => [c, ...f.s.map(s => s.v[j])]);
+  return `<table class="tb"><thead><tr><th>${f.t === 'line' ? '日期' : ''}</th>${f.s.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v => `<td>${fmt(v, f.dec, f.unit, f.t !== 'line')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- 数据与计算 ----------
+   data.json 里每个数是“从本周换仓日收盘到当天收盘”的累计收益（百万分之一）。
+   净值：每周重置，周内 = 1 + 各项之和；周收益、月收益是期末净值除以期初净值减 1。
+   拆分：各项每天的增减乘以周初净值，累加后除以期初净值，几项相加正好等于总收益。 */
+const KEY = 'factor-tool-prefs', $ = s => document.querySelector(s), view = $('#view');
+let S = { meas: 'ls', freq: 'm', uni: 'all', bm: 'pool', fee: 0, year: 2026, qn: 4, fac: 'lowvol', iv: 'y', y0: 2018, y1: 2026, sort: 'ann', dir: -1, per: '', adv: 0, pal: 'oat', size: 'm', theme: 'auto' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function applyPrefs() { const r = document.documentElement; r.setAttribute('data-palette', S.pal); r.setAttribute('data-size', S.size); if (S.theme !== 'auto') r.setAttribute('data-theme', S.theme); else if (applyPrefs.set) r.removeAttribute('data-theme'); applyPrefs.set = S.theme !== 'auto'; }
+applyPrefs();
+let D, N, BD, PD, memo = {};
+const FEE = 0.0015, MEAS = [['ls', '多空收益'], ['ex', '多头超额'], ['sh', '空头端贡献'], ['ab', '多头绝对收益']];
+const dn = s => (Date.parse(s) - E0) / DAY, last = a => a[a.length - 1];
+const facN = k => D.fac.find(f => f[0] === k)[1], uniN = k => D.uni.find(f => f[0] === k)[1];
+const bmN = b => b === 'pool' ? '同池平均' : b === 'cap' ? '同池流通市值加权' : D.idx.find(x => x[0] === b)[1];
+const V = k => memo['v' + k] || (memo['v' + k] = Float64Array.from(D.v[k], x => x / 1e6));
+const poolKey = (u, f) => u === 'n' || u === 'in' ? `E.${f}.${u}` : 'E.' + u;
+const bmKey = (b, u, f) => b === 'pool' ? poolKey(u, f) : b === 'cap' ? (['b8', 'x8', 's2'].includes(u) ? 'EV.' + u : 'E.vw') : 'I.' + b;
+function setup(d) {
+  D = d; N = D.nd.length; DATA.stages = D.stages; BD = { w: [], m: [] }; PD = { w: [], m: [] };
+  D.nd.forEach((x, i) => { if (D.we[i]) BD.w.push(i + 1); if (D.me[i] || i === N - 1) BD.m.push(i + 1); });
+  for (const q of ['w', 'm']) BD[q].forEach((b, k) => { const e = D.nd[b - 1], t = dOf(e), y = t.getUTCFullYear(), m = t.getUTCMonth() + 1; PD[q].push({ i0: k ? BD[q][k - 1] : 0, i1: b, e, s: k ? D.nd[BD[q][k - 1] - 1] : D.start, y, m, q: Math.ceil(m / 3), id: q === 'w' ? dStr(e) : dStr(e).slice(0, 7), part: q === 'm' && !D.me[b - 1] }); });
+}
+/* 把几项周内累计收益合成净值和拆分。项 = [名称, 加的序列, 减的序列, 费用序列] */
+function run(id, parts) {
+  if (memo[id]) return memo[id];
+  const nav = new Float64Array(N + 1), A = parts.map(() => new Float64Array(N + 1)), p0 = parts.map(() => 0); let base = 1, w = -1; nav[0] = 1;
+  for (let i = 0; i < N; i++) { if (D.nw[i] !== w) { w = D.nw[i]; base = nav[i]; p0.fill(0); }
+    let t = 0; parts.forEach((p, k) => { const v = (p[1] ? V(p[1])[i] : 0) - (p[2] ? V(p[2])[i] : 0) - (p[3] ? D.to[p[3]][w] / 1e4 * FEE : 0); t += v; A[k][i + 1] = A[k][i] + base * (v - p0[k]); p0[k] = v; }); nav[i + 1] = base * (1 + t); }
+  return memo[id] = { nav, A, names: parts.map(p => p[0]) };
+}
+const one = k => run('1' + k, [[k, k]]);
+function get(f, meas = S.meas, u = S.uni, b = S.bm, fee = S.fee) {
+  const L = `L.${f}.${u}`, H = `S.${f}.${u}`, E = poolKey(u, f), cl = fee ? L : 0, cs = fee ? H : 0, B = bmKey(b, u, f);
+  const P = meas === 'ls' ? [['多头端', L, E, cl], ['空头端', E, H, cs]] : meas === 'ex' ? [['因子选股', L, E, cl], ...(B === E ? [] : [['基准差', E, B]])] : meas === 'sh' ? [['空头端', E, H, cs]] : [['因子选股', L, E, cl], ['同池平均', E]];
+  return run([f, meas, u, meas === 'ex' ? b : '', fee].join(), P);
+}
+const rOf = (r, a, b) => r.nav[b] / r.nav[a] - 1, partOf = (r, k, a, b) => (r.A[k][b] - r.A[k][a]) / r.nav[a];
+function periods() {
+  const P = PD[S.freq]; if (S.iv === 'y') return P.filter(p => p.y >= S.y0 && p.y <= S.y1);
+  const s = D.stages.find(x => x.id === S.iv), a = dn(s.a), b = dn(s.b); return P.filter(p => p.e > a && p.e <= b);
+}
+function stat(r, P, freq = S.freq) {
+  const n = P.length, k = freq === 'w' ? 52 : 12, x = P.map(p => rOf(r, p.i0, p.i1)), o = { n, cum: n ? rOf(r, P[0].i0, P[n - 1].i1) : null, ann: null, vol: null, sr: null, t: null, hit: null, dd: null, best: null, worst: null };
+  if (!n) return o; const m = x.reduce((a, c) => a + c, 0) / n; o.hit = x.filter(v => v > 0).length / n; o.best = Math.max(...x); o.worst = Math.min(...x); o.bi = x.indexOf(o.best); o.wi = x.indexOf(o.worst);
+  let pk = r.nav[P[0].i0], dd = 0; P.forEach(p => { const v = r.nav[p.i1]; pk = Math.max(pk, v); dd = Math.min(dd, v / pk - 1); }); o.dd = dd;
+  if (n >= 6) { const sd = Math.sqrt(x.reduce((a, c) => a + (c - m) ** 2, 0) / (n - 1)); o.ann = m * k; o.vol = sd * Math.sqrt(k); o.sr = o.ann / o.vol; o.t = m / sd * Math.sqrt(n); }
+  return o;
+}
+const pc = (v, d = 1, plus = true) => v === null || v === undefined ? '—' : fmt(v * 100, d, '%', plus);
+const pName = p => S.freq === 'm' ? `${p.y} 年 ${p.m} 月${p.part ? `（到 ${dOf(p.e).getUTCDate()} 日）` : ''}` : `${dStr(p.e)} 这一周`;
+const ivName = () => S.iv === 'y' ? (S.y0 === 2018 && S.y1 === 2026 ? '2018 年 1 月到 2026 年 10 月 23 日' : S.y0 === S.y1 ? `${S.y0} 年${S.y0 === 2026 ? '（到 10 月 23 日）' : ''}` : `${S.y0} 到 ${S.y1} 年`) : (s => `阶段 ${s.id} ${s.name}（${s.a} 到 ${s.b}）`)(D.stages.find(x => x.id === S.iv));
+const mName = () => MEAS.find(m => m[0] === S.meas)[1], fName = () => S.freq === 'm' ? '月' : '周', fName2 = () => S.freq === 'm' ? '个月' : '周';
+
+/* ---------- 控件 ---------- */
+const opts = (L, v) => L.map(o => Array.isArray(o[2]) ? `<optgroup label="${o[0]}">${opts(o[2], v)}</optgroup>` : `<option value="${o[0]}"${String(o[0]) === String(v) ? ' selected' : ''}>${esc(o[1])}</option>`).join('');
+const sel = (k, label, L, v, off) => `<label class="f">${label}<select class="sel" id="c-${k}" data-k="${k}"${off ? ' disabled' : ''}>${opts(L, v)}</select></label>`;
+const YRS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+function controls() {
+  const B = [['pool', '同池平均（默认）'], ['cap', '同池流通市值加权'], ...D.idx.map(x => [x[0], x[1] + ' 全收益'])], sum = `${uniN(S.uni)}；${S.meas === 'ex' ? '基准 ' + bmN(S.bm) : '不减基准'}；${S.fee ? '扣费' : '不扣费'}。`;
+  return `<div class="ctls main"><div class="cr">${sel('meas', '收益', MEAS, S.meas)}<div class="f" role="group" aria-label="频率">频率<div class="seg">${[['m', '月'], ['w', '周']].map(([k, n]) => `<button type="button" id="c-f${k}" data-freq="${k}" aria-pressed="${S.freq === k}">${n}</button>`).join('')}</div></div></div>`
+    + `<button type="button" class="btn more" id="c-adv" aria-expanded="${!!S.adv}" aria-controls="adv"><span>口径：${sum}</span><b>${S.adv ? '收起' : '修改'}</b></button>`
+    + `<div class="cr${S.adv ? ' on' : ''}" id="adv">${sel('uni', '股票池与加权', D.uni, S.uni)}${sel('bm', '对照基准', B, S.bm, S.meas !== 'ex')}${sel('fee', '交易费', [[0, '不扣'], [1, '扣，单边 0.15%']], S.fee)}</div></div>`;
+}
+const IVO = () => [['y', '按年份'], ['阶段', '', D.stages.map(s => [s.id, `${s.id} ${s.name}`])]];
+const ivCtl = () => { const off = S.iv !== 'y', Y = YRS.map(y => [y, y]); return sel('iv', '区间', IVO(), S.iv) + sel('y0', '从', off ? [['', '—']] : Y, S.y0, off) + sel('y1', '到', off ? [['', '—']] : Y, S.y1, off); };
+function explain() {
+  const f = S.fee ? (S.meas === 'ls' ? '多头组、空头组都按每周实际换手扣 0.15%。' : `${S.meas === 'sh' ? '空头组' : '多头组'}按每周实际换手扣 0.15%，同池平均和指数不扣。`) : '没有扣交易费。';
+  const m = { ls: '多空收益 = 多头组 − 空头组。买入和卖空的金额相等，市场涨跌大部分已经互相抵消，所以不减基准。', sh: '空头端贡献 = 同池平均 − 空头组。它加上“多头超额（对同池平均）”等于多空收益。A 股个股融券难，这部分大多拿不到。', ab: '多头绝对收益 = 多头组自己的涨跌，里面包含市场涨跌，不适合直接比较因子好坏。' }[S.meas]
+    || (S.bm === 'pool' ? '多头超额 = 多头组 − 同池平均。同池平均是同一股票池、同一加权方式的平均收益。' : `多头超额 = 多头组 − ${bmN(S.bm)}。这个差里有两部分：因子选股（多头组 − 同池平均）和基准差（同池平均 − ${bmN(S.bm)}），“单因子”页分开列出。`);
+  return `<p class="exp">${m}${f}</p>`;
+}
+const acts = n => `<div class="acts"><button type="button" class="btn" id="copy">复制表格（CSV 文本）</button><p class="status" id="cps" role="status"></p></div>`;
+let CSV = null;
+const c4 = v => v === null || v === undefined ? '' : (v * 100).toFixed(4);
+
+/* ---------- 总表 ---------- */
+function slots() { if (S.freq === 'm') return [['all', '各年汇总'], ...[...YRS].reverse().map(y => [y, `${y} 年`])]; const L = []; for (const y of [...YRS].reverse()) for (const q of [4, 3, 2, 1]) L.push([y + 'Q' + q, `${y} 年第 ${q} 季`]); return L; }
+const slotV = () => S.freq === 'm' ? S.year : (S.year === 'all' ? 2026 : S.year) + 'Q' + S.qn;
+function setSlot(v) { if (S.freq === 'm') S.year = v === 'all' ? 'all' : +v; else { S.year = +v.slice(0, 4); S.qn = +v.slice(5); } }
+function tableView() {
+  const all = S.freq === 'm' && S.year === 'all', y = S.year === 'all' ? 2026 : S.year, P = PD[S.freq], Y = P.filter(p => p.y === y); let C, tot, tn;
+  const span = (a, lab) => ({ i0: a[0].i0, i1: last(a).i1, lab });
+  if (all) { C = YRS.map(yy => span(P.filter(p => p.y === yy), String(yy))); tot = span(P); tn = '累计'; }
+  else if (S.freq === 'm') { C = Y.map(p => ({ ...p, lab: p.m + ' 月' })); tot = span(Y); tn = y === 2026 ? '年内' : '全年'; }
+  else { const Q = Y.filter(p => p.q === S.qn); C = [...Q.map(p => ({ ...p, lab: dStr(p.e).slice(5) })), { ...span(Q), lab: '本季' }]; tot = span(Y); tn = y === 2026 ? '年内' : '全年'; }
+  const cap = all ? 0.4 : S.freq === 'm' ? 0.1 : 0.04, L = slots(), at = L.findIndex(o => String(o[0]) === String(slotV()));
+  const row = r => [...C.map(p => rOf(r, p.i0, p.i1)), rOf(r, tot.i0, tot.i1)], td = (v, k) => k === C.length ? `<td class="sum">${fmt(v * 100, 1)}</td>` : cell(v * 100, k === C.length - 1 && S.freq === 'w' ? 10 : cap * 100, 1);
+  const F = D.fac.map(f => [f[1], row(get(f[0])), f[0]]), base = [['E.all', '全 A 等权'], ['E.vw', '全 A 加权'], ...D.idx.map(x => ['I.' + x[0], x[1]])].map(([k, n]) => [n, row(one(k))]);
+  const qk = S.freq === 'w' ? C.length - 1 : C.length, best = [...F].sort((a, b) => b[1][qk] - a[1][qk]), ttl = all ? '各年' : S.freq === 'm' ? `${y} 年各月` : `${y} 年第 ${S.qn} 季各周`, end = y === 2026 || all ? '数据到 2026-10-23。' : '';
+  CSV = [['名称', ...C.map(p => p.id || p.lab), tn], ...F.map(r => [r[0], ...r[1].map(c4)]), ...base.map(r => [r[0], ...r[1].map(c4)])];
+  const tr = (n, v, k) => `<tr${k ? '' : ' class="b"'}><th scope="row">${k ? `<a href="#/factor/${k}">${n}</a>` : `<span>${n}</span>`}</th>${v.map(td).join('')}</tr>`;
+  return `<div class="head"><h1>总表：各因子每${all ? '年' : fName()}收益</h1></div>${controls()}`
+    + `<div class="cr time" style="grid-template-columns:minmax(0,1fr)"><div class="f">时间<div class="step"><button type="button" class="btn" id="c-prev"${at >= L.length - 1 ? ' disabled' : ''}>前一段</button><select class="sel" id="c-slot" aria-label="时间">${opts(L, slotV())}</select><button type="button" class="btn" id="c-next"${at <= (S.freq === 'm' ? 1 : 0) ? ' disabled' : ''}>后一段</button></div></div></div>${explain()}`
+    + `<figure class="fig"><figcaption><p class="ft">${ttl}${mName()}（%）</p><p class="fs">${S.freq === 'w' ? '本季' : tn}最高：${best[0][0]} ${pc(best[0][1][qk])}；最低：${last(best)[0]} ${pc(last(best)[1][qk])}。${end}</p></figcaption>`
+    + `<p class="lg"><i class="sw" style="background:color-mix(in srgb, var(--c1) 42%, var(--surface))"></i> 为正　<i class="sw" style="background:color-mix(in srgb, var(--c2) 42%, var(--surface))"></i> 为负　颜色到 ±${cap * 100}% 为止${S.freq === 'w' ? '，本季一列到 ±10%' : ''}。点因子名看单因子，表可以左右拖动。</p>`
+    + `<div class="tw" tabindex="0" aria-label="${ttl}${mName()}"><table class="ht"><thead><tr><th></th>${C.map(p => `<th scope="col">${p.lab}</th>`).join('')}<th class="sum" scope="col">${tn}</th></tr></thead><tbody>${F.map(r => tr(...r)).join('')}<tr class="sep"><th colspan="4">市场自己的涨跌，用来对照</th></tr>${base.map(r => tr(...r)).join('')}</tbody></table></div>`
+    + `<p class="fn">${S.freq === 'm' ? '按自然月。股票只在每周最后一个交易日换仓，月末照常切开计算。' : `列名是每周最后一个交易日。“${tn}”是当年结束的各周连乘，跨年的一周算在结束的那一年。`}${S.uni === 'all' ? '' : '市场行不随股票池改变。'}“全 A 加权”是按流通市值加权，指数是全收益指数。</p></figure>${acts()}`;
+}
+
+/* ---------- 单因子 ---------- */
+function bars(box, P, x, at, on) {
+  const W = Math.max(230, Math.floor(box.clientWidth)), H = 200, L = 40, R = W - 4, T0 = 10, B = H - 22, n = P.length, bw = (R - L) / n, w = Math.max(1, Math.min(22, bw > 5 ? bw - 2 : bw * 0.8));
+  let lo = Math.min(0, ...x), hi = Math.max(0, ...x); const pad = (hi - lo) * 0.06 || 0.01; if (lo < 0) lo -= pad; if (hi > 0) hi += pad; const Y = v => B - (v - lo) / (hi - lo) * (B - T0), z = Y(0), X = j => L + bw * (j + 0.5);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="每${fName()}${mName()}柱形图。左右方向键换一期"><rect class="selb" x="${X(at) - Math.max(bw, 5) / 2}" width="${Math.max(bw, 5)}" y="${T0}" height="${B - T0}"/>`;
+  ticks(lo * 100, hi * 100, 4).forEach(v => { const y = Y(v / 100); s += `<line class="gr${v === 0 ? ' z' : ''}" x1="${L}" x2="${R}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 5}" y="${y + 4}" text-anchor="end">${fmt(v, Number.isInteger(v) ? 0 : 1)}</text>`; });
+  x.forEach((v, j) => { const y = Y(v), h = Math.max(1, Math.abs(y - z)); s += w >= 6 ? `<path class="br c${v >= 0 ? 1 : 2}" d="${rbar(X(j) - w / 2, v >= 0 ? z - h : z, w, h, v >= 0 ? 'up' : 'down')}"/>` : `<rect class="br c${v >= 0 ? 1 : 2}" x="${X(j) - w / 2}" y="${v >= 0 ? z - h : z}" width="${w}" height="${h}"/>`; });
+  const yrs = P[n - 1].y - P[0].y; let lx = -99;
+  P.forEach((p, j) => { const lab = yrs >= 2 ? (j === 0 || P[j - 1].y !== p.y ? String(p.y) : '') : S.freq === 'm' ? `${String(p.y).slice(2)}-${p2(p.m)}` : dStr(p.e).slice(5); if (!lab) return; const hw = tw(lab) / 2, xx = Math.min(R - hw, Math.max(L + hw - 8, yrs >= 2 ? X(j) + hw - 4 : X(j))); if (xx - hw < lx + 6) return; if (yrs >= 2) s += `<line class="tk" x1="${X(j) - bw / 2}" x2="${X(j) - bw / 2}" y1="${B}" y2="${B + 4}"/>`; s += `<text class="ax" x="${xx}" y="${H - 5}" text-anchor="middle">${lab}</text>`; lx = xx + hw; });
+  box.innerHTML = s + `</svg>`; const svg = box.firstChild;
+  svg.addEventListener('click', e => { const j = Math.floor((e.clientX - svg.getBoundingClientRect().left - L) / bw); if (j >= 0 && j < n) on(j); });
+  svg.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && at + k >= 0 && at + k < n) { e.preventDefault(); on(at + k); $('#bars svg').focus({ preventScroll: true }); } });
+}
+function factorView() {
+  const P = periods(), f = S.fac, r = get(f), st = stat(r, P), d = D.fac.find(x => x[0] === f);
+  const PF = [['pick', `<div class="cr pick" >${sel('fac', '因子', D.fac, f)}${ivCtl()}</div>`]];
+  let h = `<div class="head"><h1>单因子：${d[1]}</h1></div>${controls()}${PF[0][1]}${explain()}`;
+  if (!P.length) { CSV = null; return h + noPeriod(); }
+  const x = P.map(p => rOf(r, p.i0, p.i1)), nm = [mName(), ...r.names];
+  CSV = [['期末', nm[0], ...(r.names.length > 1 ? r.names : []), '多头组', '空头组', '同池平均', ...(S.meas === 'ex' && S.bm !== 'pool' ? [bmN(S.bm)] : [])], ...P.map((p, i) => [dStr(p.e), c4(x[i]), ...(r.names.length > 1 ? r.names.map((_, k) => c4(partOf(r, k, p.i0, p.i1))) : []), ...own(p).map(o => c4(o[1]))])];
+  h += `<p class="note">${d[1]}：${d[2]}。共 ${P.length} ${fName2()}。${S.iv !== 'y' ? `${ivName()}，按期末日期归入${S.freq === 'm' ? '，短的阶段用周更准' : ''}。` : ''}</p>`
+    + `<dl class="kv six">${[['累计', pc(st.cum)], ['年化', pc(st.ann)], ['年化波动', pc(st.vol, 1, false)], ['夏普', fmt(st.sr, 2)], ['t 值', fmt(st.t, 1)], ['最大回撤', pc(st.dd)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`
+    + `<div class="duo two"><div class="duo"><figure class="fig"><figcaption><p class="ft">每${fName()}${mName()}（%）</p><p class="fs"><i class="k k1"></i>为正 <i class="k k2"></i>为负。点一根柱子，换成那一期的明细。</p></figcaption><div class="plot" id="bars"></div></figure>`
+    + `<figure class="fig" id="cum" data-fig="cum"></figure></div><figure class="fig" id="det"></figure></div>`
+    + `<details class="dt per"><summary>看每${fName()}的数字</summary><div class="tw"></div></details>${acts()}`;
+  return h;
+}
+const own = p => { const f = S.fac, u = S.uni, q = k => rOf(one(k), p.i0, p.i1); return [['多头组', q(`L.${f}.${u}`)], ['空头组', q(`S.${f}.${u}`)], ['同池平均', q(poolKey(u, f))], ...(S.meas === 'ex' && S.bm !== 'pool' ? [[bmN(S.bm) + (S.bm === 'cap' ? '' : ' 全收益'), q(bmKey(S.bm, u, f))]] : [])]; };
+const noPeriod = () => `<p class="note">这个区间里没有完整的一${S.freq === 'm' ? '个月' : '周'}。${S.freq === 'm' ? '原因：阶段短于一个月，中间没有月末。处理：把频率改成“周”。' : '处理：换一个区间。'}</p>`;
+function factorAfter() {
+  const P = periods(); if (!P.length) return; const r = get(S.fac), x = P.map(p => rOf(r, p.i0, p.i1)); let at = P.findIndex(p => p.id === S.per); if (at < 0) at = P.length - 1;
+  const show = j => { at = j; S.per = P[j].id; save(); bars($('#bars'), P, x, at, show); det(); };
+  const det = () => { const p = P[at], multi = r.names.length > 1, nt = { 多头端: '多头组 − 同池平均', 空头端: '同池平均 − 空头组', 因子选股: '多头组 − 同池平均', 基准差: '同池平均 − ' + bmN(S.bm), 同池平均: '市场这部分' }, tr = (n, v, c, s) => `<tr${c ? ` class="${c}"` : ''}><th scope="row">${n}${s ? ` <small>${s}</small>` : ''}</th><td>${pc(v, 2)}</td></tr>`, g = t => `<tr class="g"><th colspan="2">${t}</th></tr>`;
+    $('#det').innerHTML = `<figcaption><p class="ft">${pName(p)}</p><p class="fs">${dStr(p.s)} 收盘到 ${dStr(p.e)} 收盘</p></figcaption><div class="step" style="grid-template-columns:1fr 1fr"><button type="button" class="btn" id="d-prev"${at ? '' : ' disabled'}>前一${fName2()}</button><button type="button" class="btn" id="d-next"${at < P.length - 1 ? '' : ' disabled'}>后一${fName2()}</button></div>`
+      + `<table class="det"><tbody>${multi ? r.names.map((n, k) => tr(n, partOf(r, k, p.i0, p.i1), '', nt[n])).join('') : ''}${tr(mName(), x[at], 't', multi ? '以上相加' : nt[r.names[0]])}${g('各组自己的涨跌' + (S.fee ? '（未扣费）' : ''))}${own(p).map(o => tr(o[0], o[1])).join('')}</tbody></table><p class="fn">${S.freq === 'm' ? '一个月里换仓四到五次，各组涨跌直接相减，与上面的数会有小差，来自周与周之间的连乘。' : '一周之内，上面的数等于各组涨跌直接相减' + (S.fee ? '，再减去交易费。' : '。')}</p>`;
+    const go = (id, k) => $(id).addEventListener('click', () => { show(at + k); const b = $(id); (b.disabled ? $(k > 0 ? '#d-prev' : '#d-next') : b).focus({ preventScroll: true }); }); go('#d-prev', -1); go('#d-next', 1); };
+  bars($('#bars'), P, x, at, show); det(); cumFig(P, r);
+  const dt = $('.per'); dt.addEventListener('toggle', () => { const w = dt.querySelector('.tw'); if (dt.open && !w.innerHTML) w.innerHTML = `<table class="tb"><thead><tr>${CSV[0].map((c, i) => `<th${i ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${CSV.slice(1).map(q => `<tr><th scope="row" class="nw">${q[0]}</th>${q.slice(1).map(v => `<td class="num">${fmt(+v, 2, '%', true)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; });
+}
+function cumFig(P, r) {
+  const el = $('#cum'), a = P[0].i0, B = [a, ...P.map(p => p.i1)], day = i => i ? D.nd[i - 1] : D.start, multi = r.names.length > 1, s = [{ n: multi ? { ls: '多空', ex: '总超额', ab: '多头组' }[S.meas] : mName(), v: B.map(i => (r.nav[i] / r.nav[a] - 1) * 100) }];
+  if (multi) r.names.forEach((n, k) => s.push({ n, v: B.map(i => partOf(r, k, a, i) * 100) }));
+  DATA.figs.cum = { t: 'line', title: `累计${mName()}（%）`, sub: multi ? `${s[0].n} = ${r.names.join(' + ')}，任何一天都相等。` : `每周换仓，按${fName()}末取点。`, s, x: { d: B.map(day) }, dec: 1, unit: '%', zero: true, st: S.iv === 'y' && P.length > (S.freq === 'm' ? 10 : 45), h: 230, note: S.iv === 'y' && P.length > (S.freq === 'm' ? 10 : 45) ? '图上方的编号是市场阶段，名称在“区间”里。' : '' };
+  drawFig(el);
+}
+
+/* ---------- 统计 ---------- */
+const COLS = [['ann', '年化', v => pc(v)], ['vol', '年化波动', v => pc(v, 1, false)], ['sr', '夏普', v => fmt(v, 2)], ['t', 't 值', v => fmt(v, 1)], ['hit', '正收益比例', v => pc(v, 0, false)], ['dd', '最大回撤', v => pc(v)], ['best', '最好一期', v => pc(v)], ['worst', '最差一期', v => pc(v)], ['cum', '累计', v => pc(v)]];
+function statsView() {
+  const P = periods(); let h = `<div class="head"><h1>统计：十二个因子比较</h1></div>${controls()}<div class="cr c3 pick">${ivCtl()}</div>${explain()}`;
+  if (!P.length) { CSV = null; return h + noPeriod(); }
+  const R = D.fac.map(f => ({ ...stat(get(f[0]), P), k: f[0], nm: f[1] })), few = P.length < 6, key = few && ['ann', 'vol', 'sr', 't'].includes(S.sort) ? 'cum' : S.sort; R.sort((a, b) => S.dir * (a[key] - b[key]));
+  const sig = R.filter(r => Math.abs(r.t) > 2).length, top = [...R].sort((a, b) => few ? b.cum - a.cum : b.ann - a.ann);
+  CSV = [['因子', ...COLS.map(c => c[1]), '最好一期日期', '最差一期日期', '期数'], ...R.map(r => [r.nm, ...COLS.map(c => r[c[0]] === null ? '' : ['sr', 't'].includes(c[0]) ? r[c[0]].toFixed(4) : c4(r[c[0]])), P[r.bi].id, P[r.wi].id, r.n])];
+  return h + `<figure class="fig"><figcaption><p class="ft">${mName()}，按${fName()}统计</p><p class="fs">${ivName()}，${P.length} ${S.freq === 'm' ? '个月' : '周'}。${few ? `累计最高：${top[0].nm} ${pc(top[0].cum)}；最低：${last(top).nm} ${pc(last(top).cum)}。期数少于 6，不算年化、波动、夏普和 t 值。` : `年化最高：${top[0].nm} ${pc(top[0].ann)}；最低：${last(top).nm} ${pc(last(top).ann)}。t 值绝对值大于 2 的有 ${sig} 个。`}</p></figcaption>`
+    + `<div class="tw" tabindex="0" aria-label="统计表"><table class="tb st"><thead><tr><th scope="col">因子</th>${COLS.map(c => `<th scope="col" aria-sort="${key === c[0] ? (S.dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" id="s-${c[0]}" data-sort="${c[0]}" aria-pressed="${key === c[0]}">${c[1]}<i>${key === c[0] ? (S.dir < 0 ? '↓' : '↑') : ''}</i></button></th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr><th scope="row"><a href="#/factor/${r.k}">${r.nm}</a></th>${COLS.map(c => `<td>${c[2](r[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    + `<p class="fn">点列名排序，再点一次反过来。年化 = 每${fName()}收益的平均 × ${S.freq === 'm' ? 12 : 52}；累计是连乘。t 值没有做多重检验修正：同时看 12 个因子，偶然有一个超过 2 是正常的。表可以左右拖动。</p></figure>${acts()}`;
+}
+
+/* ---------- 口径与基准 ---------- */
+function corr(a, b) { const n = a.length, m = v => v.reduce((x, y) => x + y, 0) / n, ma = m(a), mb = m(b); let p = 0, q = 0, r = 0; a.forEach((v, i) => { p += (v - ma) * (b[i] - mb); q += (v - ma) ** 2; r += (b[i] - mb) ** 2; }); return p / Math.sqrt(q * r); }
+const slope = (y, x) => { const n = x.length, mx = x.reduce((a, c) => a + c, 0) / n, my = y.reduce((a, c) => a + c, 0) / n; let p = 0, q = 0; x.forEach((v, i) => { p += (v - mx) * (y[i] - my); q += (v - mx) ** 2; }); return p / q; };
+function bench() {
+  const P = PD.w, w = r => P.map(p => rOf(r, p.i0, p.i1)), an = x => x.reduce((a, c) => a + c, 0) / x.length * 52, sz = w(get('size', 'ls', 'all', 'pool', 0)), mk = w(one('E.all'));
+  const rows = D.fac.map(f => { const g = b => w(get(f[0], 'ex', 'all', b, 0)), p = g('pool'), i = g('hs300'); return { k: f[0], n: f[1], ls: an(w(get(f[0], 'ls', 'all', 'pool', 0))), p: an(p), i: an(i), cp: corr(p, sz), ci: corr(i, sz), b: slope(w(get(f[0], 'ls', 'all', 'pool', 0)), mk) }; });
+  const base = [['E.all', '全市场等权平均'], ['E.vw', '全市场流通市值加权'], ...D.idx.map(x => ['I.' + x[0], x[1] + ' 全收益'])].map(([k, n]) => ({ k, n, a: an(w(one(k))), c: rOf(one(k), 0, N), cz: corr(w(one(k)), sz) })); return { rows, base };
+}
+function aboutView() {
+  const { rows, base } = bench(), g = k => rows.find(r => r.k === k), B = k => base.find(b => b.k === k), gap = B('E.all').a - B('I.hs300').a, ns = rows.filter(r => r.k !== 'size'), av = a => a.reduce((x, y) => x + y, 0) / a.length, neg = rows.filter(r => r.p < 0), flip = neg.filter(r => r.i > 0), bs = [...rows].sort((a, b) => a.b - b.b), lo = bs[0], hi = last(bs);
+  CSV = [['因子', '多空年化', '多头对同池平均', '多头对沪深300', '与市值因子的相关（对同池平均）', '与市值因子的相关（对沪深300）'], ...rows.map(r => [r.n, c4(r.ls), c4(r.p), c4(r.i), r.cp.toFixed(4), r.ci.toFixed(4)])];
+  const n = v => `<td class="num">${v}</td>`;
+  return `<div class="head"><h1>口径与基准</h1></div><div class="doc">
+<h2>该不该减基准</h2>
+<p>看收益的方式不同，答案不同。</p>
+<ul class="md-ul"><li><strong>多空收益不减基准。</strong>买入多头组，同时卖空同样金额的空头组，两边资金相抵，市场的涨跌大部分也抵消了。再减一次基准，等于额外做空市场，结果会混入市场方向。这是默认显示的口径。</li><li><strong>只做多头时必须减基准。</strong>多头组自己的涨跌大部分来自市场，不减基准看不出因子的作用。</li><li><strong>默认基准是同池平均</strong>，也就是同一批股票、同一种加权方式的平均收益。等权组合对等权平均，流通市值加权组合对流通市值加权平均，中性组合对同样分格后的平均。这样减出来的差来自组内选了哪些股票，不来自加权方式。它仍可能带市值倾斜（例如 ROE 高的多是大票），要去掉时，把股票池换成“市值中性”。</li></ul>
+<p>多空收益里仍会剩下一些市场方向，因为两组股票跟随市场的幅度不同。用周收益对全市场等权平均做回归，十二个因子的多空收益里，斜率最低的是${lo.n}（${fmt(lo.b, 2)}），最高的是${hi.n}（${fmt(hi.b, 2)}）。斜率为负，表示市场上涨的那些周它平均偏低。减基准去不掉这一项，本工具也没有另做修正。</p>
+<h2>为什么默认不用沪深 300</h2>
+<p>沪深 300 是大盘股、按市值加权。这里的多头组默认是全市场、等权。两者相减，差里除了因子，还有“小股票对大股票”的收益。2018 年 1 月到 2026 年 10 月，全市场等权平均年化 ${pc(B('E.all').a, 1, false)}，沪深 300 全收益年化 ${pc(B('I.hs300').a, 1, false)}，相差 ${(gap*100).toFixed(1)} 个百分点。换成沪深 300 以后，每个因子的多头超额都加上同一个 ${(gap*100).toFixed(1)} 个百分点，这个数与因子无关。</p>
+<p>结果是：对同池平均为负的 ${neg.length} 个因子（${neg.map(r => r.n).join('、')}），对沪深 300 有 ${flip.length} 个变成正数。除市值以外的 11 个因子，多头超额与市值因子的平均相关从 ${fmt(av(ns.map(r => r.cp)), 2)} 升到 ${fmt(av(ns.map(r => r.ci)), 2)}，看起来是 11 个因子，其中很大一部分是同一个市值暴露。</p>
+<div class="tw" tabindex="0"><table class="tb"><thead><tr><th>因子</th><th class="num">多空年化</th><th class="num">多头对同池平均</th><th class="num">多头对沪深 300</th><th class="num">与市值因子的相关：对同池平均</th><th class="num">对沪深 300</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row" class="nw">${r.n}</th>${n(pc(r.ls))}${n(pc(r.p))}${n(pc(r.i))}${n(fmt(r.cp, 2))}${n(fmt(r.ci, 2))}</tr>`).join('')}</tbody></table></div>
+<p class="note">全市场等权，周收益算术年化，不扣费，2018-01-05 到 2026-10-23，${PD.w.length} 周。“市值因子”指市值因子的多空收益。</p>
+${acts()}
+<p>想和指数比较时，可以在“多头超额”里换基准。“单因子”页会把总超额拆成两项：因子选股（多头组 − 同池平均）和基准差（同池平均 − 指数）。两项相加等于总超额，每一期都成立。</p>
+<h2>各个基准自己的收益</h2>
+<div class="tw" tabindex="0"><table class="tb"><thead><tr><th>基准</th><th class="num">年化</th><th class="num">累计</th><th class="num">与市值因子的相关</th></tr></thead><tbody>${base.map(b => `<tr><th scope="row">${b.n}</th>${n(pc(b.a))}${n(pc(b.c))}${n(fmt(b.cz, 2))}</tr>`).join('')}</tbody></table></div>
+<p class="note">四个指数都用全收益指数，包含分红。个股收益用复权价，也包含分红，两边口径一致。等权平均每周重新等权，长期持有的投资者拿不到同样的数。</p>
+<h2>收益怎么算</h2>
+<p>每周最后一个交易日收盘后排序、换仓，持有到下一周最后一个交易日，中间不调整。股票池是上市满 120 个交易日、非 ST、当日有成交、收盘不在涨跌停板的 A 股。得分最高的五分之一是多头组，最低的五分之一是空头组。“行业加市值中性”是在每个行业内先分三个市值组，再取前后三分之一。</p>
+<p>每天算出多头组、空头组和基准从换仓日起的累计涨跌。净值按“1 + 多头累计 − 空头累计”推进，每周重置一次。月收益是两个自然月末的净值之比减 1，周收益同理，所以各周连乘、各月连乘、各年连乘得到同一个总数。</p>
+<p>一个月里有几次换仓，所以月度的拆分按每次换仓时的净值折算后相加，保证几项之和等于总收益。</p>
+<p>2026 年 10 月只有到 23 日的数据，按一个月计入月度统计。</p>
+<h2>十二个因子</h2>
+<div class="tw" tabindex="0"><table class="tb"><tbody>${D.fac.map(f => `<tr><th scope="row" class="nw">${f[1]}</th><td>${f[2]}</td></tr>`).join('')}</tbody></table></div>
+<h2>交易费</h2>
+<p>打开“扣费”后，每次换仓按实际成交额的 0.15% 扣，买和卖各算一次。成交额包含换进换出的股票，也包含把漂移后的权重调回目标的部分。第一周建仓不扣。多空收益扣两边，多头超额和多头绝对收益只扣多头组，空头端只扣空头组。基准不扣。没有计入融券费用、冲击成本，也没有模拟涨停买不进、跌停卖不出。</p>
+<h2>和《市场阶段图鉴》的关系</h2>
+<p><a href="https://icelos2027.github.io/regime-atlas/">《市场阶段图鉴 2018–2026》</a>按时间讲每一段行情，本工具只列因子收益。样本、因子方向和分组相同，周收益和按年的多空收益一致。跨年的一周：图鉴和本工具的周视图把它算在结束的那一年，本工具的月视图在 12 月最后一个交易日切开，所以 2019、2020、2024、2025 年的全年数在两种视图里会有小差。图鉴里的“流通市值第 2000 名以后”对应这里的同名选项；这里的“最大 800 只以外”是第 801 名以后的全部股票，图鉴没有用到。</p>
+<h2>数据和限制</h2>
+<ul class="md-ul"><li>个股数据：全市场日线与财务数据，2018 年 1 月到 2026 年 10 月 23 日。之后没有计算。</li><li>全收益指数：中证指数有限公司官网公布的 H00300、H00905、H00852、H00985。</li><li>只有一段九年的历史。这里的数用来比较，不能当作以后还会有的证明，也不构成投资建议。</li></ul>
+</div>`;
+}
+/* ---------- 设置 ---------- */
+function settingsView() {
+  const g = (k, L) => `<div class="seg" role="group">${L.map(([v, n]) => `<button type="button" id="p-${k}-${v}" data-pref="${k}" data-v="${v}" aria-pressed="${S[k] === v}">${n}</button>`).join('')}</div>`;
+  return `<div class="head"><h1>设置</h1></div><div class="prefs"><div class="pref"><span>配色</span>${g('pal', [['oat', '燕麦'], ['dusk', '暮紫']])}</div><div class="pref"><span>明暗</span>${g('theme', [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']])}</div><div class="pref"><span>字号</span>${g('size', [['m', '标准'], ['l', '大'], ['xl', '最大']])}</div></div><p class="note">改动立即生效，和你选过的口径、因子、区间一起保存在这个浏览器里。</p><p class="acts"><button type="button" class="btn" id="reset">恢复默认口径</button><span class="status" id="rs" role="status"></span></p>`;
+}
+
+/* ---------- 路由与事件 ---------- */
+const VIEWS = { table: tableView, factor: factorView, stats: statsView, about: aboutView, settings: settingsView };
+let cur = null;
+function render(keep) {
+  let [r = '', a] = location.hash.replace(/^#\/?/, '').split('/'); if (!VIEWS[r]) r = 'table'; if (r === 'factor' && a) { if (D.fac.some(f => f[0] === a)) S.fac = a; history.replaceState(null, '', '#/factor'); }
+  const fid = keep && document.activeElement && document.activeElement.id, sx = keep ? [...view.querySelectorAll('.tw')].map(t => t.scrollLeft) : [], y = window.scrollY; CSV = null;
+  view.innerHTML = VIEWS[r](); if (r === 'factor') factorAfter(); save();
+  document.querySelectorAll('[data-nav]').forEach(n => n.dataset.nav === r ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current')); const ts = $('#toplink-settings'); r === 'settings' ? ts.setAttribute('aria-current', 'page') : ts.removeAttribute('aria-current');
+  if (keep) { [...view.querySelectorAll('.tw')].forEach((t, i) => { t.scrollLeft = sx[i] || 0; }); if (fid) { const e = document.getElementById(fid); if (e) e.focus({ preventScroll: true }); } if (window.scrollY !== y) window.scrollTo(0, y); } else if (cur !== null) window.scrollTo(0, 0);
+  cur = r;
+}
+const NUM = { fee: 1, y0: 1, y1: 1 };
+view.addEventListener('change', e => { const t = e.target; if (t.id === 'c-slot') setSlot(t.value); else if (t.dataset.k) { const k = t.dataset.k; S[k] = NUM[k] ? +t.value : t.value; if (k === 'y0' && S.y1 < S.y0) S.y1 = S.y0; if (k === 'y1' && S.y0 > S.y1) S.y0 = S.y1; } else return; render(true); });
+view.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.freq) { S.freq = d.freq; if (S.freq === 'w' && S.year === 'all') S.year = 2026; S.per = ''; render(true); }
+  else if (b.id === 'c-adv') { S.adv = S.adv ? 0 : 1; render(true); }
+  else if (b.id === 'c-prev' || b.id === 'c-next') { const L = slots(), i = L.findIndex(o => String(o[0]) === String(slotV())) + (b.id === 'c-prev' ? 1 : -1); setSlot(String(L[i][0])); render(true); }
+  else if (d.sort) { if (S.sort === d.sort) S.dir = -S.dir; else { S.sort = d.sort; S.dir = -1; } render(true); }
+  else if (d.pref) { S[d.pref] = d.v; applyPrefs(); render(true); }
+  else if (b.id === 'reset') { Object.assign(S, { meas: 'ls', freq: 'm', uni: 'all', bm: 'pool', fee: 0, year: 2026, qn: 4, iv: 'y', y0: 2018, y1: 2026, sort: 'ann', dir: -1, per: '' }); save(); $('#rs').textContent = '已恢复：多空收益、月、全市场等权、不扣费、全部年份。'; }
+  else if (b.id === 'copy') copy();
+});
+function copy() {
+  const t = CSV.map(r => r.join(',')).join('\n'), s = $('#cps'), ok = () => { s.textContent = `已复制 ${CSV.length} 行 × ${CSV[0].length} 列。收益类数字的单位是 %。`; }, bad = () => { s.innerHTML = '没有复制成功。原因：浏览器不允许网页写剪贴板。处理：下面是同样的文字，全选后手动复制。'; let a = $('.cp'); if (!a) { a = document.createElement('textarea'); a.className = 'cp'; a.readOnly = true; a.setAttribute('aria-label', 'CSV 文本'); s.parentNode.after(a); } a.value = t; a.focus({ preventScroll: true }); a.select(); };
+  try { navigator.clipboard.writeText(t).then(ok, bad); } catch (e) { bad(); }
+}
+window.addEventListener('hashchange', () => D && render());
+let rw = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth === rw || !D) return; rw = window.innerWidth; if (cur === 'factor') render(true); });
+const failed = e => { view.innerHTML = `<p class="note">数据没有读到。原因：${esc(e.message || e)}。处理：${location.protocol === 'file:' ? '不能直接双击打开文件，需要用本地服务器打开' : '检查网络后重新打开这一页'}。</p>`; };
+fetch('data.json?v=0fb3aa6b02').then(r => { if (!r.ok) throw new Error('服务器返回 ' + r.status); return r.json(); }).then(d => { setTimeout(() => { setup(d); render(); if (document.fonts) document.fonts.ready.then(() => { if (cur === 'factor') render(true); }); }, 0); }, failed);
+
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

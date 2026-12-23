@@ -1,0 +1,15 @@
+{
+  "name": "A 股因子周度与月度收益",
+  "short_name": "A 股因子",
+  "description": "A 股十二个因子 2018 年 1 月到 2026 年 10 月 23 日的周收益和月收益：多空、多头超额、空头端，可换基准、股票池和加权方式",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ede5",
+  "theme_color": "#f2ede5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
